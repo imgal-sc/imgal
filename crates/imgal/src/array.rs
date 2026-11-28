@@ -194,8 +194,8 @@ where
     data: Vec<T>,
     shape: Vec<usize>,
     size: usize,
+    strides: Vec<usize>,
     offset: usize,
-    stride: usize,
 }
 
 impl<T> ImgArray<T>
@@ -209,10 +209,10 @@ where
         Self {
             order,
             data,
+            strides: array_strides(&shape, order),
             shape,
             size,
             offset: 0,
-            stride: 1,
         }
     }
 
@@ -224,10 +224,10 @@ where
         Self {
             order,
             data,
+            strides: array_strides(&shape, order),
             shape,
             size,
             offset: 0,
-            stride: 1,
         }
     }
 }
@@ -261,4 +261,28 @@ where
         // TODO add an offset function and compute it from the idx array
         &self.data[0]
     }
+}
+
+/// Compute the array strides of an `ImgArray`.
+///
+/// # Arguments
+///
+/// * `shape`: The shape of the `ImgArray`.
+/// * `order`: The memory order (`C` or `F`) of the `ImgArray`.
+///
+/// # Returns
+///
+/// * `Vec<usize>`: The strides.
+fn array_strides(shape: &[usize], order: MemoryOrder) -> Vec<usize> {
+    let n = shape.len();
+    let mut strides = vec![1_usize; n];
+    match order {
+        MemoryOrder::C => (0..n.saturating_sub(1)).rev().for_each(|d| {
+            strides[d] = strides[d + 1] * shape[d + 1];
+        }),
+        MemoryOrder::F => (1..n).for_each(|d| {
+            strides[d] = strides[d - 1] * shape[d - 1];
+        }),
+    }
+    strides
 }
