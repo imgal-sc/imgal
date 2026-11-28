@@ -15,7 +15,6 @@
 
 #[macro_use]
 mod macros;
-mod array;
 pub mod colocalization;
 pub mod constants;
 pub mod copy;
@@ -23,6 +22,7 @@ pub mod distribution;
 mod error;
 pub mod filter;
 pub mod image;
+mod imgarray;
 pub mod integration;
 pub mod kernel;
 pub mod overlay;
