@@ -234,6 +234,16 @@ where
     T: Data,
 {
     /// TODO
+    pub fn iter(&self) -> std::slice::Iter<'_, T> {
+        self.data.iter()
+    }
+
+    /// TODO
+    pub fn iter_mut(&mut self) -> std::slice::IterMut<'_, T> {
+        self.data.iter_mut()
+    }
+
+    /// TODO
     pub fn shape(&self) -> &[usize] {
         &self.shape
     }
@@ -282,6 +292,39 @@ where
     fn index_mut(&mut self, idx: [usize; D]) -> &mut T {
         let i = self.index_offset(&idx);
         &mut self.data[i]
+    }
+}
+
+impl<T> IntoIterator for ImgArray<T>
+where
+    T: Data,
+{
+    type Item = T;
+    type IntoIter = std::vec::IntoIter<T>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.data.into_iter()
+    }
+}
+
+impl<'a, T> IntoIterator for &'a ImgArray<T>
+where
+    T: Data,
+{
+    type Item = &'a T;
+    type IntoIter = std::slice::Iter<'a, T>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.data.iter()
+    }
+}
+
+impl<'a, T> IntoIterator for &'a mut ImgArray<T>
+where
+    T: Data,
+{
+    type Item = &'a mut T;
+    type IntoIter = std::slice::IterMut<'a, T>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.data.iter_mut()
     }
 }
 
