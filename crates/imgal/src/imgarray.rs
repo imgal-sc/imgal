@@ -195,7 +195,6 @@ where
     shape: Vec<usize>,
     size: usize,
     strides: Vec<usize>,
-    offset: usize,
 }
 
 impl<T> ImgArray<T>
@@ -212,7 +211,6 @@ where
             strides: array_strides(&shape, order),
             shape,
             size,
-            offset: 0,
         }
     }
 
@@ -227,7 +225,6 @@ where
             strides: array_strides(&shape, order),
             shape,
             size,
-            offset: 0,
         }
     }
 }
@@ -250,6 +247,21 @@ where
     pub fn strides(&self) -> &[usize] {
         &self.strides
     }
+
+    /// Compute the index offset of an `ImgArray`.
+    ///
+    /// # Arguments
+    ///
+    /// * `idx`: The `ImgArray` index slice.
+    ///
+    /// # Returns
+    ///
+    /// * `usize`: The index into the flat raw data.
+    fn index_offset(&self, idx: &[usize]) -> usize {
+        idx.iter()
+            .zip(self.strides.iter())
+            .map(|(i, s)| i * s)
+            .sum()
     }
 }
 
@@ -259,8 +271,7 @@ where
 {
     type Output = T;
     fn index(&self, idx: [usize; D]) -> &T {
-        // TODO add an offset function and compute it from the idx array
-        &self.data[0]
+        &self.data[self.index_offset(&idx)]
     }
 }
 
