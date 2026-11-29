@@ -234,13 +234,13 @@ where
     T: Data,
 {
     /// TODO
-    fn offset(&self) -> usize {
-        self.offset
+    pub fn shape(&self) -> &[usize] {
+        &self.shape
     }
 
     /// TODO
-    fn shape(&self) -> &[usize] {
-        &self.shape
+    pub fn size(&self) -> usize {
+        self.size
     }
 
     /// TODO
