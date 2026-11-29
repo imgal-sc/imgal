@@ -275,6 +275,16 @@ where
     }
 }
 
+impl<T, const D: usize> IndexMut<[usize; D]> for ImgArray<T>
+where
+    T: Data,
+{
+    fn index_mut(&mut self, idx: [usize; D]) -> &mut T {
+        let i = self.index_offset(&idx);
+        &mut self.data[i]
+    }
+}
+
 /// Compute the array strides of an `ImgArray`.
 ///
 /// # Arguments
