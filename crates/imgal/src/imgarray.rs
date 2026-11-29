@@ -247,8 +247,9 @@ where
     }
 
     /// TODO
-    fn size(&self) -> usize {
-        self.size
+    pub fn strides(&self) -> &[usize] {
+        &self.strides
+    }
     }
 }
 
