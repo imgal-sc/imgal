@@ -89,7 +89,7 @@ fn initial_edt_sweep<T>(
     } else {
         f32::INFINITY
     };
-    input.iter().skip(1).enumerate().for_each(|(i, &v)| {
+    input.iter().enumerate().skip(1).for_each(|(i, &v)| {
         if v == zero {
             output[i] = 0.0;
         } else if v == temp {
