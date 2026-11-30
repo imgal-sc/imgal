@@ -9,6 +9,8 @@ pub mod transform {
     use pyo3::prelude::*;
 
     #[pymodule_export]
+    use crate::child_modules::transform_module::distance;
+    #[pymodule_export]
     use crate::child_modules::transform_module::pad;
     #[pymodule_export]
     use crate::child_modules::transform_module::project;
@@ -18,6 +20,22 @@ pub mod transform {
     #[pymodule_init]
     fn init(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::utils::register_in_sys_modules(m, "imgal.transform")
+    }
+}
+
+/// Image distance transform furnctions.
+///
+/// TODO
+#[pymodule(submodule)]
+pub mod distance {
+    use pyo3::prelude::*;
+
+    #[pymodule_export]
+    use crate::functions::transform_functions::distance_squared_edt;
+
+    #[pymodule_init]
+    fn init(m: &Bound<'_, PyModule>) -> PyResult<()> {
+        crate::utils::register_in_sys_modules(m, "imgal.transform.distance")
     }
 }
 
