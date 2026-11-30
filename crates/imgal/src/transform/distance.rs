@@ -5,7 +5,6 @@
 use ndarray::{
     Array, ArrayBase, ArrayView1, ArrayViewMut1, AsArray, Axis, Dimension, Ix1, ViewRepr,
 };
-use rustfft::num_complex::ComplexFloat;
 
 use crate::prelude::*;
 
@@ -43,22 +42,16 @@ where
         .for_each(|(mut r, d)| {
             initial_edt_sweep(d, &mut r, anisotropy[0], zero_border);
         });
-    // now do pass 2 on remaining axes
-    if ndim > 1 {
-        (1..ndim).for_each(|i| {
-            let aniso_val = anisotropy[i];
-            res.lanes_mut(Axis(i))
-                .into_iter()
-                .zip(data.lanes(Axis(i)).into_iter())
-                .for_each(|(mut r, d)| {
-                    find_lower_envelope(d, &mut r, anisotropy[i], zero_border);
-                });
-        });
-        // return the result for all 2D+ arrays
-    } else {
-        // return the result for 1D arrays
-    }
-    todo!();
+    // now do pass 2 on remaining axes (for 2+ ndims)
+    (1..ndim).for_each(|i| {
+        res.lanes_mut(Axis(i))
+            .into_iter()
+            .zip(data.lanes(Axis(i)).into_iter())
+            .for_each(|(mut r, d)| {
+                find_lower_envelope(d, &mut r, anisotropy[i], zero_border);
+            });
+    });
+    res
 }
 
 /// Perform the initial EDT sweep.
