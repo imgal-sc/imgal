@@ -8,6 +8,31 @@ use ndarray::{
 
 use crate::prelude::*;
 
+/// Euclidean distance transform
+///
+/// # Description
+///
+/// todo
+///
+/// # Arguments
+///
+/// * `data`:
+/// * `anisotropy`:
+/// * `zero_border`:
+///
+/// # Returns
+///
+/// * `Array<f32, D>`:
+pub fn edt<'a, T, A, B, D>(data: A, anisotropy: B, zero_border: bool) -> Array<f32, D>
+where
+    A: AsArray<'a, T, D>,
+    B: AsArray<'a, f32, Ix1>,
+    D: Dimension,
+    T: 'a + AsNumeric,
+{
+    squared_edt(data, anisotropy, zero_border).mapv(|v| v.sqrt())
+}
+
 /// Squared Euclidean distance transform
 ///
 /// # Description
