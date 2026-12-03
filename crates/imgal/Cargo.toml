@@ -27,6 +27,11 @@ excessive_precision = "allow"
 too_many_arguments = "allow"
 
 [[bench]]
+name = "array"
+path = "../../benches/bench_array.rs"
+harness = false
+
+[[bench]]
 name = "copy"
 path = "../../benches/bench_copy.rs"
 harness = false
