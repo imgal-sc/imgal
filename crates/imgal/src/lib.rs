@@ -15,6 +15,7 @@
 
 #[macro_use]
 mod macros;
+mod array;
 pub mod colocalization;
 pub mod constants;
 pub mod copy;
@@ -35,5 +36,6 @@ pub mod statistics;
 pub mod threshold;
 mod traits;
 pub mod transform;
+pub use array::*;
 pub use error::ImgalError;
 pub use traits::numeric::AsNumeric;
