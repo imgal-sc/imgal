@@ -2,14 +2,19 @@ use std::ops::{Index, IndexMut};
 
 use crate::array::Data;
 
-/// TODO
+/// Array memory order.
+///
+/// Memory order defines an `ImgArray<T>`'s indexing and strides.
 #[derive(Clone, Copy, Debug)]
 pub enum MemoryOrder {
     C,
     F,
 }
 
-/// TODO
+/// An *n*-dimensional array representing image data.
+///
+/// The `ImgArray<T>` is a general array container representing *n*-dimensional
+/// image data.
 #[derive(Debug)]
 pub struct ImgArray<T>
 where
@@ -26,7 +31,7 @@ impl<T> ImgArray<T>
 where
     T: Data,
 {
-    /// Creare a new ImgArray from raw data and shape.
+    /// Creare a new `ImgArray<T>` from raw data and shape.
     pub fn new(data: Vec<T>, shape: Vec<usize>, order: Option<MemoryOrder>) -> Self {
         let order = order.unwrap_or(MemoryOrder::C);
         let size = data.len();
@@ -39,7 +44,7 @@ where
         }
     }
 
-    /// Create an ImgArray with default values.
+    /// Create an `ImgArray<T>` with default values.
     pub fn zeros(shape: Vec<usize>, order: Option<MemoryOrder>) -> Self {
         let order = order.unwrap_or(MemoryOrder::C);
         let size = shape.iter().product::<usize>();
@@ -58,36 +63,37 @@ impl<T> ImgArray<T>
 where
     T: Data,
 {
-    /// TODO
+    /// Return an iterator of references to the elements of the `ImgArray<T>`.
     pub fn iter(&self) -> std::slice::Iter<'_, T> {
         self.data.iter()
     }
 
-    /// TODO
+    /// Return an iterator of mutable references to the elements of the
+    /// `ImgArray<T>`.
     pub fn iter_mut(&mut self) -> std::slice::IterMut<'_, T> {
         self.data.iter_mut()
     }
 
-    /// TODO
+    /// Return the shape of the `ImgArray<T>` as a slice.
     pub fn shape(&self) -> &[usize] {
         &self.shape
     }
 
-    /// TODO
+    /// Return the size of the `ImgArray<T>`.
     pub fn size(&self) -> usize {
         self.size
     }
 
-    /// TODO
+    /// Return the strides of the `ImgArray<T>` as a slice.
     pub fn strides(&self) -> &[usize] {
         &self.strides
     }
 
-    /// Compute the index offset of an `ImgArray`.
+    /// Compute the index offset of an `ImgArray<T>`.
     ///
     /// # Arguments
     ///
-    /// * `idx`: The `ImgArray` index slice.
+    /// * `idx`: The `ImgArray<T>` index slice.
     ///
     /// # Returns
     ///

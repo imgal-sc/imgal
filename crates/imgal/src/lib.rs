@@ -36,5 +36,6 @@ pub mod statistics;
 pub mod threshold;
 mod traits;
 pub mod transform;
+pub use array::*;
 pub use error::ImgalError;
 pub use traits::numeric::AsNumeric;
