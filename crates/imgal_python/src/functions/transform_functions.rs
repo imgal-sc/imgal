@@ -3,8 +3,28 @@ use pyo3::exceptions::PyTypeError;
 use pyo3::prelude::*;
 
 use crate::error::map_imgal_error;
+use imgal::transform::distance::*;
 use imgal::transform::project::sum_project;
 use imgal::transform::{pad, tile};
+
+/// TODO
+#[pyfunction]
+#[pyo3(name = "squared_edt")]
+pub fn distance_squared_edt<'py>(
+    py: Python<'py>,
+    data: Bound<'py, PyAny>,
+    anisotropy: Vec<f32>,
+    zero_border: bool,
+) -> PyResult<Bound<'py, PyAny>> {
+    if let Ok(arr) = data.extract::<PyReadonlyArrayDyn<u64>>() {
+        let res = squared_edt(arr.as_array(), &anisotropy, zero_border);
+        Ok(res.into_pyarray(py).into_any()).map_err(map_imgal_error)
+    } else {
+        Err(PyErr::new::<PyTypeError, _>(
+            "Unsupported array dtype, supported array dtypes are u8, u16, u64, i64, f32, and f64.",
+        ))
+    }
+}
 
 /// Pad an n-dimensional image with a constant value.
 ///
