@@ -1,6 +1,6 @@
 //! Distance transform functions.
 //!
-//! TODO
+//! This module provides *n*-dimensional distance transformation functions.
 
 use ndarray::{
     Array, ArrayBase, ArrayView1, ArrayViewMut1, AsArray, Axis, Dimension, Ix1, ViewRepr,
@@ -8,21 +8,22 @@ use ndarray::{
 
 use crate::prelude::*;
 
-/// Euclidean distance transform
+/// Compute the EDT of an *n*-dimensional image.
 ///
 /// # Description
 ///
-/// todo
+/// Computes the Euclidean Distance Transform (EDT) of an *n*-dimensional image.
 ///
 /// # Arguments
 ///
-/// * `data`:
-/// * `anisotropy`:
-/// * `zero_border`:
+/// * `data`: The input *n*-dimensional image.
+/// * `anisotropy`: The anisotropy values per axis.
+/// * `zero_border`: Indicate whether to consider the edges of the images to be
+///   surrounded by zeros.
 ///
 /// # Returns
 ///
-/// * `Array<f32, D>`:
+/// * `Array<f32, D>`: The EDT of the input image.
 pub fn edt<'a, T, A, B, D>(data: A, anisotropy: B, zero_border: bool) -> Array<f32, D>
 where
     A: AsArray<'a, T, D>,
@@ -33,21 +34,24 @@ where
     squared_edt(data, anisotropy, zero_border).mapv(|v| v.sqrt())
 }
 
-/// Squared Euclidean distance transform
+/// Compute the squared EDT of an *n*-dimensional image.
 ///
 /// # Description
 ///
-/// todo
+/// Computes the squared Euclidean Distance Transform (EDT) of an
+/// *n*-dimensional image. This function ommits the last square root, making it
+/// faster than the `edt` function.
 ///
 /// # Arguments
 ///
-/// * `data`:
-/// * `anisotropy`:
-/// * `zero_border`:
+/// * `data`: The input *n*-dimensional image.
+/// * `anisotropy`: The anisotropy values per axis.
+/// * `zero_border`: Indicate whether to consider the edges of the images to be
+///   surrounded by zeros.
 ///
 /// # Returns
 ///
-/// todo
+/// * `Array<f32, D>`:
 pub fn squared_edt<'a, T, A, B, D>(data: A, anisotropy: B, zero_border: bool) -> Array<f32, D>
 where
     A: AsArray<'a, T, D>,
@@ -92,10 +96,12 @@ where
 ///
 /// # Arguments
 ///
-/// * `input`:
-/// * `output`:
-/// * `aniso_val`:
-/// * `zero_border`:
+/// * `input`: The 1D view of the input image data.
+/// * `output`: The 1D mutable view to output array corresponding to `input`'s
+///   array position.
+/// * `aniso_val`: The anisotropy value for the current axis.
+/// * `zero_border`: Indicate whether to consider the edges of the images to be
+///   surrounded by zeros.
 fn initial_edt_sweep<T>(
     input: ArrayView1<T>,
     output: &mut ArrayViewMut1<f32>,
@@ -135,7 +141,22 @@ fn initial_edt_sweep<T>(
     output.iter_mut().for_each(|v| *v *= *v);
 }
 
-/// Finds the lower envolope of the data.
+/// Find the lower envelope.
+///
+/// # Description
+///
+/// This function implements the Felzenszwalb and Huttenlocher algorithm to
+/// compute the EDT using parabolas to represent each foreground pixel and
+/// finding the lower envelope.
+///
+/// # Arguments
+///
+/// * `input`: The 1D view of the input image data.
+/// * `output`: The 1D mutable view to output array corresponding to `input`'s
+///   array position.
+/// * `aniso_val`: The anisotropy value for the current axis.
+/// * `zero_border`: Indicate whether to consider the edges of the images to be
+///   surrounded by zeros.
 fn find_lower_envelope<T>(
     input: ArrayView1<T>,
     output: &mut ArrayViewMut1<f32>,
